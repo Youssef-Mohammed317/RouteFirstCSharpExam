@@ -8,7 +8,7 @@ namespace Exam02.QuestionFolder
 {
     internal enum QuestionTypeEnum
     {
-        MCQ,
-        TrueFalse
+        MCQ =1,
+        TrueFalse=2
     }
 }

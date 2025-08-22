@@ -24,13 +24,43 @@ namespace Exam02.QuestionFolder
 
         public override void ShowQuestion()
         {
-            Console.WriteLine(base.ToString());
-
-            if(AnswerList != null)
-            foreach (Answer answer in AnswerList)
+            if (AnswerList != null)
             {
-                    Console.WriteLine($"\t{answer.ToString()}");
+                Console.WriteLine(base.ToString());
+
+                foreach (Answer answer in AnswerList)
+                {
+                    Console.WriteLine($"{answer.ToString()}");
                 }
+
+                do
+                {
+                    Console.WriteLine("Enter Your Answer");
+                    if (bool.TryParse(Console.ReadLine(), out bool choice))
+                    {
+                        
+                        UserAnswer = (choice ? AnswerList[0] : AnswerList[1]);
+                        if (UserAnswer?.AnswerText == RightAnswer?.AnswerText)
+                        {
+                            IsSolvingTrue = true;
+                        }
+                        break;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Warning: You Choice None This is A False Answer, Enter 0 to Rechoose");
+                        if (int.TryParse(Console.ReadLine(), out int rechoice) && rechoice == 0)
+                        {
+                            continue;
+                        }
+                        else
+                        {
+                            IsSolvingTrue = false;
+                            break;
+                        }
+                    }
+                } while (true);
+            }
         }
     }
 }

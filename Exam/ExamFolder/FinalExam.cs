@@ -1,6 +1,7 @@
 ﻿using Exam02.QuestionFolder;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -35,7 +36,7 @@ namespace Exam02.ExamFolder
             for (int i = 0; i < QuestionNumber; i++)
             {
                 Console.Clear();
-                Console.WriteLine("Final Exam (MCQ | TrueFalse)");
+                Console.WriteLine($"Final Exam (MCQ | TrueFalse) Set Question Number {{{i + 1}}}");
 
                 do
                 {
@@ -67,7 +68,10 @@ namespace Exam02.ExamFolder
                             Console.WriteLine("Error: Enter An Integer Number Between 3 and 5\n");
                     } while (true);
 
+
                     MCQ = new MCQ(Body, Mark, NumberOfChoices, this);
+
+                    ExamGrade += Mark;
 
                     MCQ.CreateAnswers();
 
@@ -80,6 +84,7 @@ namespace Exam02.ExamFolder
                     TrueFalseQuestion question;
 
                     SetQuestionBodyMark( out Body,out Mark);
+
                     do
                     {
                         Console.WriteLine("Please Enter The Answer of The Question (True or False)");
@@ -93,6 +98,8 @@ namespace Exam02.ExamFolder
 
                     question = new TrueFalseQuestion(Body, Mark, Answer, this);
 
+                    ExamGrade += Mark;
+
                     TrueFalseQuestions.Add(question);
                 }
             }
@@ -100,23 +107,66 @@ namespace Exam02.ExamFolder
         
         public override void ShowExam()
         {
-            Console.WriteLine($"Final {base.ToString()}");
 
-            Console.WriteLine("\nMCQ Questions:");
-            foreach (MCQ mcq in MCQs)
+            for (int i = 0; i < QuestionNumber; i++)
             {
-                mcq.ShowQuestion();
-                Console.WriteLine();
-            }
+                Console.Clear();
+                Console.WriteLine(ToString());
+                Console.WriteLine("--------------------------------------------------");
 
-            Console.WriteLine("True False Questions:");
-            foreach (TrueFalseQuestion question in TrueFalseQuestions)
-            {
-                question.ShowQuestion();
-                Console.WriteLine();
+                for (int j = 0; j < MCQs.Count; j++)
+                {
+                    Console.WriteLine($"Question Number {{{i++ + 1}}} (MCQ):");
+
+                    MCQs[j].ShowQuestion();
+
+                    Console.WriteLine("Press Any Key To Go Continue................");
+                    Console.ReadLine();
+                }
+
+                for (int j = 0; j < TrueFalseQuestions.Count; j++)
+                {
+
+                    Console.WriteLine($"Question Number {{{i++ + 1}}} (True | False):");
+
+                    TrueFalseQuestions[j].ShowQuestion();
+
+                    Console.WriteLine("Press Any Key To Go Continue................");
+                    Console.ReadLine();
+                }
             }
 
             Console.WriteLine("-----------------------End of Exam--------------");
+        }
+
+        public override void ShowAnswers()
+        {
+            
+            for(int i = 0;i < QuestionNumber; i++)
+            {
+                for (int j = 0; j < MCQs.Count; j++)
+                {
+                    Console.WriteLine($"Question {i++ + 1} : {MCQs[j].Body}");
+                    Console.WriteLine($"You Entered : {MCQs[j].UserAnswer.AnswerText}");
+                    Console.WriteLine($"Right Answer : {MCQs[j].RightAnswer?.AnswerText}");
+
+                    if (MCQs[j].UserAnswer.AnswerText == MCQs[j].RightAnswer?.AnswerText)
+                        UserExamGrade += MCQs[j].Mark;
+                }
+                for (int j = 0; j < TrueFalseQuestions.Count; j++)
+                {
+                    Console.WriteLine($"Question {i++ + 1} : {TrueFalseQuestions[j].Body}");
+                    Console.WriteLine($"You Entered : {TrueFalseQuestions[j].UserAnswer.AnswerText}");
+                    Console.WriteLine($"Right Answer : {TrueFalseQuestions[j].RightAnswer?.AnswerText}");
+
+                    if (TrueFalseQuestions[j].UserAnswer.AnswerText == TrueFalseQuestions[j].RightAnswer?.AnswerText)
+                        UserExamGrade += TrueFalseQuestions[j].Mark;
+                }
+            }
+            Console.WriteLine($"Your Grade Is {{{UserExamGrade}}} of {{{ExamGrade}}}");
+            Console.WriteLine($"Your Time Is {{{Stopwatch.Elapsed}}}");
+            Console.WriteLine("Thank You Press Any Key To End...........");
+            Console.ReadLine();
         }
     }
 }

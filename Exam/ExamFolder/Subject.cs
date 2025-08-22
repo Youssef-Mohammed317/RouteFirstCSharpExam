@@ -2,12 +2,13 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Exam02.ExamFolder
 {
+
     internal class Subject
     {
         private static int counter_id = 0;
@@ -16,6 +17,7 @@ namespace Exam02.ExamFolder
         public string SubjectName { get; set; }
 
         public Exam Exam { get; set; }
+        Stopwatch stopwatch {  get; set; }
 
         public Subject(string subjectName)
         {
@@ -72,6 +74,30 @@ namespace Exam02.ExamFolder
                 Exam = new FinalExam(TimeInMinutes, NumberOfQuestions, this);
 
             Exam.CreateQuestions();  
+        }
+    
+        public void StartExam()
+        {
+            
+            do
+            {
+                Console.Clear();
+                Console.WriteLine("Do You Want To Start The Exam (y/n)");
+                string start = Console.ReadLine() ?? "n";
+                if (start.Contains("y"))
+                {
+                    Exam.Stopwatch.Start();
+                    Exam.ShowExam();
+                    Exam.Stopwatch.Stop();
+                    break;
+                }                                    
+            } while(true);
+        }
+        
+        public void ShowAnswers()
+        {
+            Console.WriteLine(Exam.Stopwatch.Elapsed);
+            Exam.ShowAnswers();
         }
     }
 }

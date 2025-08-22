@@ -35,9 +35,11 @@ namespace Exam02.QuestionFolder
         }
         public Exam Exam { get; set; }
 
-        public List<Answer>? AnswerList;
+        public List<Answer>? AnswerList { get; set; }
 
-        public Answer? RightAnswer;
+        public Answer? RightAnswer {  get; set; }
+        public Answer UserAnswer {  get; set; }
+        public bool IsSolvingTrue { get; set; }
 
         #endregion
         protected Question(string header, string body, int mark,Exam exam)
@@ -47,11 +49,12 @@ namespace Exam02.QuestionFolder
             Body = body;
             Mark = mark;
             Exam = exam;
+            IsSolvingTrue = false;
         }
 
         public override string ToString()
         {
-            return $"{Header} ({Mark} Marks):\n\t{Body}";
+            return $"{Header} ({Mark} Marks):\n{Body}";
         }
 
         public abstract void ShowQuestion();
