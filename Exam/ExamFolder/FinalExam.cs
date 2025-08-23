@@ -107,7 +107,6 @@ namespace Exam02.ExamFolder
         
         public override void ShowExam()
         {
-
             for (int i = 0; i < QuestionNumber; i++)
             {
                 Console.Clear();
@@ -135,9 +134,8 @@ namespace Exam02.ExamFolder
                     Console.ReadLine();
                 }
             }
-
-            Console.WriteLine("-----------------------End of Exam--------------");
         }
+
 
         public override void ShowAnswers()
         {

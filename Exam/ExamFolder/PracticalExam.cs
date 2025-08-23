@@ -67,11 +67,6 @@ namespace Exam02.ExamFolder
                 Console.WriteLine("Press Any Key To Go Continue................");
                 Console.ReadLine();
             }
-
-            Console.WriteLine("----------------------- End of Exam --------------");
-
-            Console.WriteLine("Press Any Key To Continue................");
-            Console.ReadLine();
         }
 
         public override void ShowAnswers()

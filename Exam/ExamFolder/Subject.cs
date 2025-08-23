@@ -87,11 +87,28 @@ namespace Exam02.ExamFolder
                 if (start.Contains("y"))
                 {
                     Exam.Stopwatch.Start();
-                    Exam.ShowExam();
+
+                    bool running = true;
+                    Thread ExamThread = new Thread(() => { while (running) { RunExam(out running); } });
+                    ExamThread.Start();
+                    Thread.Sleep(Exam.TimeInMinutes * 60 * 1000);
+                    running = false;
+
+
                     Exam.Stopwatch.Stop();
+
+                    Console.WriteLine("--------------------End of Exam--------------------");
+                    Console.WriteLine("Press Any key to continue..................");
+                    Console.ReadLine();
                     break;
                 }                                    
             } while(true);
+        }
+
+        private void RunExam(out bool ExamNotEnded)
+        {
+            Exam.ShowExam();
+            ExamNotEnded = false;
         }
         
         public void ShowAnswers()
