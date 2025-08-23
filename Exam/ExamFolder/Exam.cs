@@ -10,46 +10,63 @@ using Timer = System.Timers.Timer;
 
 namespace Exam02.ExamFolder
 {
-    internal abstract class Exam 
+    internal abstract class Exam  // this is abstract because we want to specify the type of question at the creation and want Childs to Have Methods Called by Parent Reference (you got it)
     {
-        private static int counter_id = 0;
+        #region Static Members
+        private static int counter_id = 0; // as identity For Generates IDs
+        #endregion
 
-        public int ExamID { get; private set; }
+        #region Main Properites
+        public int ExamID { get; private set; } // only Get, private set => Setting by The class it self by counter_id
         public int TimeInMinutes { get; set; }
-        public Stopwatch Stopwatch { get; set; }
         public int QuestionNumber { get; set; }
-        public ExamTypeEnum ExamType { get; protected set; }
-        public int SubjectID { get { return Subject.SubjectID; } }
+        public int SubjectID { get { return Subject.SubjectID; } }// only Get by Navigation Property (Subject)
+
+        #endregion
+
+        #region Navigation Properites
         public Subject Subject { get; set; }
 
-        public int ExamGrade { get; set; }
-        public int UserExamGrade { get; set; }
+        #endregion
 
-        public bool ExamRunning { get; set; }
+        #region Helper Properites
+        public Stopwatch Stopwatch { get; set; } // to calc the user time
+        public ExamTypeEnum ExamType { get; protected set; } // to set the type
+        public int ExamGrade { get; set; } // calc the exam grade
+        public int UserExamGrade { get; set; } // calc user grad
+        public bool ExamRunning { get; set; } // point to exam starting and to stop it when time end
 
-        protected Exam(int timeInMinutes, int questionNumber, Subject subject)
+        #endregion
+
+
+        #region Constractor
+
+        protected Exam(int timeInMinutes, int questionNumber, Subject subject) // protected => to allow Childs to Inherit it and Chaninig with id
+                                                                              // Can't be public becouse this is an abstract class can't create obj from it
         {
-            ExamID = ++counter_id;
+            ExamID = ++counter_id; // Auto Set ID
             TimeInMinutes = timeInMinutes;
             QuestionNumber = questionNumber;
             Subject = subject;
             Stopwatch = new Stopwatch();
         }
+        #endregion
 
-        public override string ToString()
+        #region Methods
+        public override string ToString() // to return Exam info
         {
             return $"Exam: Time In Minutes:{TimeInMinutes} \t Questions Number:{QuestionNumber} \t Subject:{Subject.SubjectName}";
         }
-        public abstract void ShowExam();
-        public abstract void ShowAnswers();
-        public abstract void CreateQuestions();
-        protected void SetQuestionBodyMark(out string Body, out int Mark)
+        public abstract void ShowExam();  // this method is abstract to force Childs to Override it and Exist In This Class to Allow Reference form this class To call it based on child functionality
+        public abstract void ShowAnswers(); // this method is abstract to force Childs to Override it and Exist In This Class to Allow Reference form this class To call it based on child functionality
+        public abstract void CreateQuestions(); // this method is abstract to force Childs to Override it and Exist In This Class to Allow Reference form this class To call it based on child functionality
+        protected void SetQuestionBodyMark(out string Body, out int Mark) // this method is common between The types of Exam so make it Here
         {
             do
             {
                 Console.WriteLine("Please Enter The Body of The Question");
 
-                Body = Console.ReadLine() ?? "";
+                Body = Console.ReadLine()?.Trim() ?? "";
                 if (Body != null && Body != "")
                     break;
                 else
@@ -66,5 +83,6 @@ namespace Exam02.ExamFolder
 
             } while (true);
         }
+        #endregion
     }
 }

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection.PortableExecutable;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -10,21 +11,39 @@ namespace Exam02.ExamFolder
 {
     internal class FinalExam : Exam
     {
+        #region Main Properites
         public List<MCQ> MCQs { get; set; }
-
         public List<TrueFalseQuestion> TrueFalseQuestions { get; set; }
 
-        public FinalExam(int timeInMinutes, int questionNumber, Subject subject) : base(timeInMinutes, questionNumber, subject)
+        #endregion
+
+        #region Constractor
+
+        public FinalExam(int timeInMinutes, int questionNumber, Subject subject) : base(timeInMinutes, questionNumber, subject) // chain with base
         {
             MCQs = new List<MCQ>();
             TrueFalseQuestions = new List<TrueFalseQuestion>();
+            // if not done by list you have two options
+            // 1- ask user the number of mcq questions and true false questions and init it by two array for each type
+            /*
+             * MCQs = new MCQ[];
+             * TrueFalseQuestions = new TrueFalseQuestion[];
+             * and take sizes with constractor and also didn't ask user the type of each question want to build it
+            */
+            // 2- make one array of Question and check the type every time you want a special prop of func of this type
+            /*
+             * for example
+             * if(question is MCQ mcq) mcq.ShowAnswers()
+             * if(question is TrueFalseQuestions TFQ) TFQ.ShowAnswers()
+             */
             ExamType = ExamTypeEnum.Final;
         }
+        #endregion
 
-
+        #region Methods
         public override string ToString()
         {
-            return $"Final {base.ToString()}";
+            return $"Final {base.ToString()}"; // header of the exam
         }
         public override void CreateQuestions()
         {
@@ -50,7 +69,7 @@ namespace Exam02.ExamFolder
 
                 Console.Clear();
 
-                if(QuestionType == QuestionTypeEnum.MCQ)
+                if (QuestionType == QuestionTypeEnum.MCQ)
                 {
                     Console.WriteLine($"Set Question Number {{{i + 1}}} (MCQ)");
 
@@ -83,7 +102,7 @@ namespace Exam02.ExamFolder
 
                     TrueFalseQuestion question;
 
-                    SetQuestionBodyMark( out Body,out Mark);
+                    SetQuestionBodyMark(out Body, out Mark);
 
                     do
                     {
@@ -92,7 +111,7 @@ namespace Exam02.ExamFolder
                         if (bool.TryParse(Console.ReadLine(), out Answer))
                             break;
                         else
-                            Console.WriteLine("Error: Enter A Boolean value True or False \n");
+                            Console.WriteLine("Error: Enter A Boolean value True or False\n");
 
                     } while (true);
 
@@ -104,34 +123,35 @@ namespace Exam02.ExamFolder
                 }
             }
         }
-        
+
         public override void ShowExam()
         {
-            for (int i = 0; i < QuestionNumber && ExamRunning; i++)
+
+            int i = 0;
+            for (int j = 0; j < MCQs.Count && ExamRunning; j++)
             {
                 Console.Clear();
-                Console.WriteLine(ToString());
+                Console.WriteLine(ToString()); // header of the exam
                 Console.WriteLine("--------------------------------------------------");
 
-                for (int j = 0; j < MCQs.Count && ExamRunning; j++)
-                {
-                    Console.WriteLine($"Question Number {{{i++ + 1}}} (MCQ):");
+                Console.WriteLine($"Question Number {{{i++ + 1}}} (MCQ):"); // using of postfix uniry operator to print then increment
 
-                    MCQs[j].ShowQuestion();
-                }
-
-                for (int j = 0; j < TrueFalseQuestions.Count && ExamRunning; j++)
-                {
-
-                    Console.WriteLine($"Question Number {{{i++ + 1}}} (True | False):");
-
-                    TrueFalseQuestions[j].ShowQuestion();
-
-                }
+                MCQs[j].ShowQuestion();
             }
+
+            for (int j = 0; j < TrueFalseQuestions.Count && ExamRunning; j++)
+            {
+                Console.Clear();
+                Console.WriteLine(ToString()); // header of the exam
+                Console.WriteLine("--------------------------------------------------");
+
+                Console.WriteLine($"Question Number {{{i++ + 1}}} (True | False):");// using of postfix uniry operator to print then increment
+
+                TrueFalseQuestions[j].ShowQuestion();
+
+            }
+
         }
-
-
         public override void ShowAnswers()
         {
             Console.Clear();
@@ -139,12 +159,9 @@ namespace Exam02.ExamFolder
             {
                 for (int j = 0; j < MCQs.Count; j++)
                 {
-                    Console.WriteLine($"Question {i++ + 1} : {MCQs[j]?.Body}");
-                    Console.WriteLine($"You Entered : {MCQs[j]?.UserAnswer?.AnswerText}");
-                    Console.WriteLine($"Right Answer : {MCQs[j]?.RightAnswer?.AnswerText}");
-
-                    if (MCQs[j]?.UserAnswer?.AnswerText == MCQs[j]?.RightAnswer?.AnswerText)
-                        UserExamGrade += MCQs[j].Mark;
+                    Console.WriteLine($"Question {i++ + 1} : {MCQs[j]?.Body ?? ""}");
+                    Console.WriteLine($"You Entered : {MCQs[j]?.UserAnswer?.AnswerText ?? ""}");
+                    Console.WriteLine($"Right Answer : {MCQs[j]?.RightAnswer?.AnswerText ?? ""}");
                     Console.WriteLine("------------------------------------");
                 }
                 for (int j = 0; j < TrueFalseQuestions.Count; j++)
@@ -152,9 +169,6 @@ namespace Exam02.ExamFolder
                     Console.WriteLine($"Question {i++ + 1} : {TrueFalseQuestions[j]?.Body}");
                     Console.WriteLine($"You Entered : {TrueFalseQuestions[j]?.UserAnswer?.AnswerText ?? ""}");
                     Console.WriteLine($"Right Answer : {TrueFalseQuestions[j]?.RightAnswer?.AnswerText ?? ""}");
-
-                    if (TrueFalseQuestions[j]?.UserAnswer?.AnswerText == TrueFalseQuestions[j]?.RightAnswer?.AnswerText)
-                        UserExamGrade += TrueFalseQuestions[j].Mark;
                     Console.WriteLine("---------------------------------------");
                 }
             }
@@ -163,5 +177,9 @@ namespace Exam02.ExamFolder
             Console.WriteLine("Thank You Press Any Key To End...........");
             Console.ReadLine();
         }
+
+        #endregion
+
+
     }
 }

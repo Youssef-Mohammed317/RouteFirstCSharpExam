@@ -9,14 +9,24 @@ namespace Exam02.ExamFolder
 {
     internal class PracticalExam : Exam
     {
+        #region Main Properites
         public List<MCQ> MCQs { get; set; }
+        #endregion
+
+        #region Constractor
+
         public PracticalExam(int timeInMinutes, int questionNumber, Subject subject) : base(timeInMinutes, questionNumber, subject)
         {
-            MCQs = new List<MCQ>();
-            ExamType = ExamTypeEnum.Practical;
+            MCQs = new List<MCQ>(); // init the list of mcq questions if using array (new MCQ[questionNumber])
+            ExamType = ExamTypeEnum.Practical; // set the type
         }
+        #endregion
 
-
+        #region Methods
+        public override string ToString() // return the type of exam and his common props
+        {
+            return $"Practical {base.ToString()}";
+        }
         public override void CreateQuestions()
         {
             string Body;
@@ -29,7 +39,7 @@ namespace Exam02.ExamFolder
                 MCQ MCQ;
                 Console.WriteLine($"Set Question Number {{{i + 1}}}");
 
-                SetQuestionBodyMark(out Body, out Mark);
+                SetQuestionBodyMark(out Body, out Mark); 
 
                 do
                 {
@@ -43,15 +53,10 @@ namespace Exam02.ExamFolder
 
                 MCQ = new MCQ(Body, Mark, NumberOfChoices, this);
 
-                MCQ.CreateAnswers();
+                MCQ.CreateAnswers(); // add answers to this question
 
-                MCQs.Add(MCQ);
+                MCQs.Add(MCQ); // add to list
             } 
-        }
-
-        public override string ToString()
-        {
-            return $"Practical {base.ToString()}";
         }
         public override void ShowExam()
         {
@@ -72,12 +77,13 @@ namespace Exam02.ExamFolder
             Console.Clear();
             for (int i = 0; i < MCQs.Count; i++)
             {
-                Console.WriteLine($"Question {i+1} : {MCQs[i]?.Body}");
+                Console.WriteLine($"Question {i+1} : {MCQs[i]?.Body} ({MCQs[i]?.Mark} Marks)");
                 Console.WriteLine($"You Entered : {MCQs[i]?.UserAnswer?.AnswerText ?? ""}");
                 Console.WriteLine($"Right Answer : {MCQs[i]?.RightAnswer?.AnswerText ?? ""}");
                 Console.WriteLine("-----------------------------------");
             }
             Console.WriteLine($"Your Time Is {{{Stopwatch.Elapsed}}}");
         }
+        #endregion
     }
 }
