@@ -25,6 +25,8 @@ namespace Exam02.ExamFolder
         public int ExamGrade { get; set; }
         public int UserExamGrade { get; set; }
 
+        public bool ExamRunning { get; set; }
+
         protected Exam(int timeInMinutes, int questionNumber, Subject subject)
         {
             ExamID = ++counter_id;

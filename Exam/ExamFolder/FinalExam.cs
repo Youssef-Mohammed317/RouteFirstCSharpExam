@@ -107,31 +107,26 @@ namespace Exam02.ExamFolder
         
         public override void ShowExam()
         {
-            for (int i = 0; i < QuestionNumber; i++)
+            for (int i = 0; i < QuestionNumber && ExamRunning; i++)
             {
                 Console.Clear();
                 Console.WriteLine(ToString());
                 Console.WriteLine("--------------------------------------------------");
 
-                for (int j = 0; j < MCQs.Count; j++)
+                for (int j = 0; j < MCQs.Count && ExamRunning; j++)
                 {
                     Console.WriteLine($"Question Number {{{i++ + 1}}} (MCQ):");
 
                     MCQs[j].ShowQuestion();
-
-                    Console.WriteLine("Press Any Key To Go Continue................");
-                    Console.ReadLine();
                 }
 
-                for (int j = 0; j < TrueFalseQuestions.Count; j++)
+                for (int j = 0; j < TrueFalseQuestions.Count && ExamRunning; j++)
                 {
 
                     Console.WriteLine($"Question Number {{{i++ + 1}}} (True | False):");
 
                     TrueFalseQuestions[j].ShowQuestion();
 
-                    Console.WriteLine("Press Any Key To Go Continue................");
-                    Console.ReadLine();
                 }
             }
         }
@@ -139,26 +134,28 @@ namespace Exam02.ExamFolder
 
         public override void ShowAnswers()
         {
-            
+            Console.Clear();
             for(int i = 0;i < QuestionNumber; i++)
             {
                 for (int j = 0; j < MCQs.Count; j++)
                 {
-                    Console.WriteLine($"Question {i++ + 1} : {MCQs[j].Body}");
-                    Console.WriteLine($"You Entered : {MCQs[j].UserAnswer.AnswerText}");
-                    Console.WriteLine($"Right Answer : {MCQs[j].RightAnswer?.AnswerText}");
+                    Console.WriteLine($"Question {i++ + 1} : {MCQs[j]?.Body}");
+                    Console.WriteLine($"You Entered : {MCQs[j]?.UserAnswer?.AnswerText}");
+                    Console.WriteLine($"Right Answer : {MCQs[j]?.RightAnswer?.AnswerText}");
 
-                    if (MCQs[j].UserAnswer.AnswerText == MCQs[j].RightAnswer?.AnswerText)
+                    if (MCQs[j]?.UserAnswer?.AnswerText == MCQs[j]?.RightAnswer?.AnswerText)
                         UserExamGrade += MCQs[j].Mark;
+                    Console.WriteLine("------------------------------------");
                 }
                 for (int j = 0; j < TrueFalseQuestions.Count; j++)
                 {
-                    Console.WriteLine($"Question {i++ + 1} : {TrueFalseQuestions[j].Body}");
-                    Console.WriteLine($"You Entered : {TrueFalseQuestions[j].UserAnswer.AnswerText}");
-                    Console.WriteLine($"Right Answer : {TrueFalseQuestions[j].RightAnswer?.AnswerText}");
+                    Console.WriteLine($"Question {i++ + 1} : {TrueFalseQuestions[j]?.Body}");
+                    Console.WriteLine($"You Entered : {TrueFalseQuestions[j]?.UserAnswer?.AnswerText ?? ""}");
+                    Console.WriteLine($"Right Answer : {TrueFalseQuestions[j]?.RightAnswer?.AnswerText ?? ""}");
 
-                    if (TrueFalseQuestions[j].UserAnswer.AnswerText == TrueFalseQuestions[j].RightAnswer?.AnswerText)
+                    if (TrueFalseQuestions[j]?.UserAnswer?.AnswerText == TrueFalseQuestions[j]?.RightAnswer?.AnswerText)
                         UserExamGrade += TrueFalseQuestions[j].Mark;
+                    Console.WriteLine("---------------------------------------");
                 }
             }
             Console.WriteLine($"Your Grade Is {{{UserExamGrade}}} of {{{ExamGrade}}}");

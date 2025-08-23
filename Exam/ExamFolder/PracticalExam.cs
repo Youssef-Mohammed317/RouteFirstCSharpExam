@@ -64,19 +64,20 @@ namespace Exam02.ExamFolder
 
                 MCQs[i].ShowQuestion();
 
-                Console.WriteLine("Press Any Key To Go Continue................");
-                Console.ReadLine();
             }
         }
 
         public override void ShowAnswers()
         {
+            Console.Clear();
             for (int i = 0; i < MCQs.Count; i++)
             {
-                Console.WriteLine($"Question {i+1} : {MCQs[i].Body}");
-                Console.WriteLine($"You Entered : {MCQs[i].UserAnswer.AnswerText}");
-                Console.WriteLine($"Right Answer : {MCQs[i].RightAnswer?.AnswerText}");
+                Console.WriteLine($"Question {i+1} : {MCQs[i]?.Body}");
+                Console.WriteLine($"You Entered : {MCQs[i]?.UserAnswer?.AnswerText ?? ""}");
+                Console.WriteLine($"Right Answer : {MCQs[i]?.RightAnswer?.AnswerText ?? ""}");
+                Console.WriteLine("-----------------------------------");
             }
+            Console.WriteLine($"Your Time Is {{{Stopwatch.Elapsed}}}");
         }
     }
 }

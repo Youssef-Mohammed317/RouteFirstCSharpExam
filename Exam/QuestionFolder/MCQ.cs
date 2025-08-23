@@ -38,7 +38,7 @@ namespace Exam02.QuestionFolder
                             {
                                 if (ans.AnswerText == str)
                                 {
-                                    Console.WriteLine("Error: This Choice Exist Before");
+                                    Console.WriteLine("\nError: This Choice Exist Before");
                                     flag = true;
                                 }
                             }
@@ -68,6 +68,7 @@ namespace Exam02.QuestionFolder
 
         public override void ShowQuestion()
         {
+            Console.Clear();
             if (AnswerList != null)
             {
                 Console.WriteLine(base.ToString());
@@ -82,10 +83,10 @@ namespace Exam02.QuestionFolder
                 {
                     Console.WriteLine("Enter The Number of your Choice");
                     
-                    if (int.TryParse(Console.ReadLine(), out int choice) && choice - 1 > 0 && choice - 1 < AnswerList.Count)
+                    if (int.TryParse(Console.ReadLine(), out int choice) && choice - 1 >= 0 && choice - 1 < AnswerList.Count)
                     {
                         UserAnswer = AnswerList[choice - 1];
-                        if (RightAnswer?.AnswerText == UserAnswer.AnswerText)
+                        if (RightAnswer?.AnswerText == UserAnswer.AnswerText && Exam.ExamRunning)
                         {
                             IsSolvingTrue = true;
                         }
@@ -93,18 +94,21 @@ namespace Exam02.QuestionFolder
                     }
                     else
                     {
-                        Console.WriteLine("Warning: You Choice None This is A False Answer, Enter 0 to Rechoose");
-                        if(int.TryParse(Console.ReadLine(), out int rechoice) && rechoice == 0)
+                        if (Exam.ExamRunning)
                         {
-                            continue;
-                        }
-                        else
-                        {
-                            IsSolvingTrue = false;
-                            break;
+                            Console.WriteLine("Warning: You Choice None This is A False Answer, Enter 0 to Rechoose");
+                            if(int.TryParse(Console.ReadLine(), out int rechoice) && rechoice == 0)
+                            {
+                                continue;
+                            }
+                            else
+                            {
+                                IsSolvingTrue = false;
+                                break;
+                            }
                         }
                     }
-                } while (true);
+                } while (Exam.ExamRunning);
             }
             
         }

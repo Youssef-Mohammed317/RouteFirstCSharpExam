@@ -40,7 +40,7 @@ namespace Exam02.QuestionFolder
                     {
                         
                         UserAnswer = (choice ? AnswerList[0] : AnswerList[1]);
-                        if (UserAnswer?.AnswerText == RightAnswer?.AnswerText)
+                        if (UserAnswer?.AnswerText == RightAnswer?.AnswerText && Exam.ExamRunning)
                         {
                             IsSolvingTrue = true;
                         }
@@ -48,18 +48,21 @@ namespace Exam02.QuestionFolder
                     }
                     else
                     {
-                        Console.WriteLine("Warning: You Choice None This is A False Answer, Enter 0 to Rechoose");
-                        if (int.TryParse(Console.ReadLine(), out int rechoice) && rechoice == 0)
+                        if (Exam.ExamRunning)
                         {
-                            continue;
-                        }
-                        else
-                        {
-                            IsSolvingTrue = false;
-                            break;
+                            Console.WriteLine("Warning: You Choice None This is A False Answer, Enter 0 to Rechoose");
+                            if (int.TryParse(Console.ReadLine(), out int rechoice) && rechoice == 0)
+                            {
+                                continue;
+                            }
+                            else
+                            {
+                                IsSolvingTrue = false;
+                                break;
+                            }
                         }
                     }
-                } while (true);
+                } while (Exam.ExamRunning);
             }
         }
     }

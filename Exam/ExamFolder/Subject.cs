@@ -86,18 +86,27 @@ namespace Exam02.ExamFolder
                 string start = Console.ReadLine() ?? "n";
                 if (start.Contains("y"))
                 {
-                    Exam.Stopwatch.Start();
+                    Exam.ExamRunning = true;
+                    int counter = 0;
 
-                    bool running = true;
-                    Thread ExamThread = new Thread(() => { while (running) { RunExam(out running); } });
+                    Thread ExamThread = new Thread(()=> { while (Exam.ExamRunning) { RunExam(); } });
+                    
+                    Exam.Stopwatch.Start();
                     ExamThread.Start();
-                    Thread.Sleep(Exam.TimeInMinutes * 60 * 1000);
-                    running = false;
+                    
+                    while (Exam.ExamRunning)
+                    {
+                        Thread.Sleep(1000);
+                        if (++counter == Exam.TimeInMinutes * 60)
+                        {
+                            Exam.ExamRunning = false;
+                            Console.WriteLine("\n--------------------Time off--------------------");
+                        }
+                    }
+                    
 
 
                     Exam.Stopwatch.Stop();
-
-                    Console.WriteLine("--------------------End of Exam--------------------");
                     Console.WriteLine("Press Any key to continue..................");
                     Console.ReadLine();
                     break;
@@ -105,15 +114,17 @@ namespace Exam02.ExamFolder
             } while(true);
         }
 
-        private void RunExam(out bool ExamNotEnded)
+        private void RunExam()
         {
             Exam.ShowExam();
-            ExamNotEnded = false;
+            if(Exam.ExamRunning) 
+                Console.WriteLine("\n--------------------End of Exam--------------------");
+            Exam.ExamRunning = false;
         }
         
         public void ShowAnswers()
         {
-            Console.WriteLine(Exam.Stopwatch.Elapsed);
+            Console.Clear();
             Exam.ShowAnswers();
         }
     }
